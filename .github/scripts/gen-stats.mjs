@@ -10,12 +10,14 @@
  * the repository itself, and depends on no third party at runtime.
  *
  * Usage: GITHUB_TOKEN=... LOGIN=Asmodeus14 node .github/scripts/gen-stats.mjs
+ *        STATS_FIXTURE=response.json node .github/scripts/gen-stats.mjs   (offline render)
  */
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
 
 const LOGIN = process.env.LOGIN || "Asmodeus14";
 const TOKEN = process.env.GITHUB_TOKEN;
-if (!TOKEN) {
+const FIXTURE = process.env.STATS_FIXTURE;
+if (!TOKEN && !FIXTURE) {
   console.error("GITHUB_TOKEN is required");
   process.exit(1);
 }
@@ -43,6 +45,9 @@ query($login: String!) {
       contributionCalendar { totalContributions }
       totalCommitContributions
     }
+    pullRequests { totalCount }
+    mergedPullRequests: pullRequests(states: MERGED) { totalCount }
+    issues { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       totalCount
       nodes {
@@ -56,7 +61,9 @@ query($login: String!) {
   }
 }`;
 
-const res = await fetch("https://api.github.com/graphql", {
+async function query() {
+  if (FIXTURE) return JSON.parse(await readFile(FIXTURE, "utf8"));
+  const res = await fetch("https://api.github.com/graphql", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${TOKEN}`,
@@ -66,8 +73,11 @@ const res = await fetch("https://api.github.com/graphql", {
   body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
 });
 
-if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
-const json = await res.json();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
+  return res.json();
+}
+
+const json = await query();
 if (json.errors) throw new Error(JSON.stringify(json.errors));
 
 const user = json.data.user;
@@ -77,6 +87,10 @@ const publicRepos = user.repositories.totalCount;
 const commits = user.contributionsCollection.totalCommitContributions;
 const contributions =
   user.contributionsCollection.contributionCalendar.totalContributions;
+const stars = repos.reduce((n, r) => n + r.stargazerCount, 0);
+const pullRequests = user.pullRequests.totalCount;
+const mergedPullRequests = user.mergedPullRequests.totalCount;
+const issues = user.issues.totalCount;
 
 // Aggregate language bytes, skipping vendored third-party trees.
 const bytes = new Map();
@@ -150,7 +164,8 @@ function render(mode) {
           dim: "#8b949e",
           faint: "#6e7681",
           track: "#21262d",
-          accent: "#22d3ee",
+          gold: "#c9a227",
+          crimson: "#a33a3a",
         }
       : {
           bg: "#ffffff",
@@ -159,11 +174,12 @@ function render(mode) {
           dim: "#57606a",
           faint: "#8c959f",
           track: "#eaeef2",
-          accent: "#0891b2",
+          gold: "#8a6d1a",
+          crimson: "#8b2c2c",
         };
 
   const W = 1000;
-  const H = 268;
+  const H = 300;
 
   // Stacked language bar
   const BAR_X = 40;
@@ -202,12 +218,15 @@ function render(mode) {
     .join("\n      ");
 
   const counters = [
-    ["PUBLIC REPOS", fmt(publicRepos)],
+    ["CONTRIB · 12 MO", fmt(contributions)],
     ["COMMITS · 12 MO", fmt(commits)],
-    ["CONTRIBUTIONS · 12 MO", fmt(contributions)],
+    ["PUBLIC REPOS", fmt(publicRepos)],
+    ["STARS EARNED", fmt(stars)],
+    ["PRS MERGED / ALL", `${fmt(mergedPullRequests)}/${fmt(pullRequests)}`],
+    ["ISSUES OPENED", fmt(issues)],
   ]
     .map(
-      ([label, value], i) => `<g transform="translate(720 ${104 + i * 52})">
+      ([label, value], i) => `<g transform="translate(${700 + (i % 2) * 150} ${104 + Math.floor(i / 2) * 58})">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="${t.faint}">${label}</text>
         <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="${t.text}">${value}</text>
       </g>`
@@ -217,7 +236,7 @@ function render(mode) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Public code: language distribution and activity for ${esc(
     LOGIN
   )}">
-  <title>Public code — language distribution and activity</title>
+  <title>Record of works: language distribution and activity</title>
   <defs>
     <style>
       .mono { font-family: "DejaVu Sans Mono","Liberation Mono",Consolas,Menlo,monospace; }
@@ -227,8 +246,10 @@ function render(mode) {
 
   <rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="${t.bg}"/>
 
-  <text class="mono" x="40" y="46" font-size="15" font-weight="700" letter-spacing="2" fill="${t.text}">PUBLIC CODE</text>
-  <line x1="40" y1="62" x2="${W - 40}" y2="62" stroke="${t.frame}"/>
+  <text class="mono" x="40" y="46" font-size="15" font-weight="700" letter-spacing="3" fill="${t.gold}">RECORD OF WORKS</text>
+  <text class="mono" x="${W - 40}" y="46" font-size="11" text-anchor="end" letter-spacing="1.2" fill="${t.faint}">public repositories · live from the GitHub API</text>
+  <line x1="40" y1="62" x2="${W - 40}" y2="62" stroke="${t.gold}" stroke-opacity="0.55"/>
+  <rect x="${W / 2 - 4}" y="58" width="8" height="8" transform="rotate(45 ${W / 2} 62)" fill="${t.crimson}"/>
 
   <text class="mono" x="40" y="84" font-size="11" letter-spacing="1.2" fill="${t.faint}">LANGUAGE DISTRIBUTION</text>
 
@@ -241,15 +262,14 @@ function render(mode) {
 
       ${counters}
 
-  <text class="mono" x="40" y="${
-    H - 22
-  }" font-size="10.5" fill="${t.faint}">Excludes ${fmt(
+  <text class="mono" x="40" y="${H - 38}" font-size="10.5" fill="${t.faint}">Pull requests count every repository, my own included.</text>
+  <text class="mono" x="40" y="${H - 22}" font-size="10.5" fill="${t.faint}">Excludes ${fmt(
     Math.round(excludedBytes / 1024)
   )} KB of vendored third-party C and ASL (ACPICA, lwext4) embedded in Nyx.</text>
 
   <rect x="0.5" y="0.5" width="${W - 1}" height="${
     H - 1
-  }" rx="14" fill="none" stroke="${t.frame}"/>
+  }" rx="14" fill="none" stroke="${t.gold}" stroke-opacity="0.35"/>
 </svg>
 `;
 }
@@ -264,5 +284,5 @@ console.log(
     .join(", ")}`
 );
 console.log(
-  `excluded ${Math.round(excludedBytes / 1024)} KB vendored; repos=${publicRepos} commits=${commits} contributions=${contributions}`
+  `excluded ${Math.round(excludedBytes / 1024)} KB vendored; repos=${publicRepos} commits=${commits} contributions=${contributions} stars=${stars} prs=${mergedPullRequests}/${pullRequests} issues=${issues}`
 );
