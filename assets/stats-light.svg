@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 268" width="1000" height="268" role="img" aria-label="Public code: language distribution and activity for Asmodeus14">
-  <title>Public code — language distribution and activity</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Public code: language distribution and activity for Asmodeus14">
+  <title>Record of works: language distribution and activity</title>
   <defs>
     <style>
       .mono { font-family: "DejaVu Sans Mono","Liberation Mono",Consolas,Menlo,monospace; }
@@ -7,10 +7,12 @@
     <clipPath id="bar"><rect x="40" y="96" width="620" height="14" rx="7"/></clipPath>
   </defs>
 
-  <rect x="0" y="0" width="1000" height="268" rx="14" fill="#ffffff"/>
+  <rect x="0" y="0" width="1000" height="300" rx="14" fill="#ffffff"/>
 
-  <text class="mono" x="40" y="46" font-size="15" font-weight="700" letter-spacing="2" fill="#1f2328">PUBLIC CODE</text>
-  <line x1="40" y1="62" x2="960" y2="62" stroke="#d0d7de"/>
+  <text class="mono" x="40" y="46" font-size="15" font-weight="700" letter-spacing="3" fill="#8a6d1a">RECORD OF WORKS</text>
+  <text class="mono" x="960" y="46" font-size="11" text-anchor="end" letter-spacing="1.2" fill="#8c959f">public repositories · live from the GitHub API</text>
+  <line x1="40" y1="62" x2="960" y2="62" stroke="#8a6d1a" stroke-opacity="0.55"/>
+  <rect x="496" y="58" width="8" height="8" transform="rotate(45 500 62)" fill="#8b2c2c"/>
 
   <text class="mono" x="40" y="84" font-size="11" letter-spacing="1.2" fill="#8c959f">LANGUAGE DISTRIBUTION</text>
 
@@ -49,20 +51,33 @@
         <text class="mono" x="18" y="0" font-size="13" fill="#57606a" dx="87">2.1%</text>
       </g>
 
-      <g transform="translate(720 104)">
-        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">PUBLIC REPOS</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">29</text>
+      <g transform="translate(700 104)">
+        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">CONTRIB · 12 MO</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">912</text>
       </g>
-      <g transform="translate(720 156)">
+      <g transform="translate(850 104)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">COMMITS · 12 MO</text>
         <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">721</text>
       </g>
-      <g transform="translate(720 208)">
-        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">CONTRIBUTIONS · 12 MO</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">912</text>
+      <g transform="translate(700 162)">
+        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">PUBLIC REPOS</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">29</text>
+      </g>
+      <g transform="translate(850 162)">
+        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">STARS EARNED</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">19</text>
+      </g>
+      <g transform="translate(700 220)">
+        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">PRS MERGED / ALL</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">97/104</text>
+      </g>
+      <g transform="translate(850 220)">
+        <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#8c959f">ISSUES OPENED</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#1f2328">14</text>
       </g>
 
-  <text class="mono" x="40" y="246" font-size="10.5" fill="#8c959f">Excludes 9,292 KB of vendored third-party C and ASL (ACPICA, lwext4) embedded in Nyx.</text>
+  <text class="mono" x="40" y="262" font-size="10.5" fill="#8c959f">Pull requests count every repository, my own included.</text>
+  <text class="mono" x="40" y="278" font-size="10.5" fill="#8c959f">Excludes 9,292 KB of vendored third-party C and ASL (ACPICA, lwext4) embedded in Nyx.</text>
 
-  <rect x="0.5" y="0.5" width="999" height="267" rx="14" fill="none" stroke="#d0d7de"/>
+  <rect x="0.5" y="0.5" width="999" height="299" rx="14" fill="none" stroke="#8a6d1a" stroke-opacity="0.35"/>
 </svg>
