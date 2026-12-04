@@ -53,11 +53,11 @@
 
       <g transform="translate(700 104)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">CONTRIB · 12 MO</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">916</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">917</text>
       </g>
       <g transform="translate(850 104)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">COMMITS · 12 MO</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">725</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">726</text>
       </g>
       <g transform="translate(700 162)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">PUBLIC REPOS</text>
