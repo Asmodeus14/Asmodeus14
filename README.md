@@ -68,17 +68,18 @@ I'm a systems engineer. I build operating systems, compilers, and developer tool
 [Repository](https://github.com/Asmodeus14/ChronoStack) · [Getting started](https://github.com/Asmodeus14/ChronoStack/blob/main/docs/GETTING_STARTED.md) · [Releases](https://github.com/Asmodeus14/ChronoStack/releases)
 
 ### QCLang
-<sub>TONGUE · RUST · OPENQASM</sub>
+<sub>TONGUE · RUST · OPENQASM 3 · ALPHA</sub>
 
-*A language bound by an old law: what is quantum cannot be copied, and what is measured is spent. Programs that would break the law are refused before they are ever spoken aloud.*
+*A language bound by an old law: what is quantum cannot be copied, and what is measured is spent. Programs that would break the law are refused before they are ever spoken aloud. A function may also swear what it will do, and every build holds it to its oath.*
 
-- **What it is:** a statically typed quantum–classical language whose affine types enforce the no-cloning theorem. Reassigning a qubit, or using one after measurement, is a compile error.
-- **Features:** Rust-inspired syntax with structs, tuples and type aliases; classical `if`/`for`/`while` mixed with quantum operations; compiles to OpenQASM 2.0
-- **Feats:** runs inside Nyx as the QCLang studio
-- **Unfinished:** the standalone QIR optimization phase is still in progress
-- **Forged with:** Rust, OpenQASM 2.0
+- **What it is:** a statically typed quantum–classical language that compiles to OpenQASM 3. Its affine types enforce the no-cloning theorem: copying a qubit, or using one after measurement, is a compile error.
+- **Promises:** write `given 00 expect |00> + |11>` next to a function, and the compiler simulates it exactly on every build and stops if it does something else. This works up to 20 qubits.
+- **Feats:** caught 19 of 20 real quantum bugs in [a test against Guppy and Q#](https://github.com/Asmodeus14/qclang/blob/master/benchmarks/stage3/RESULTS.md); both of them caught all 20. An older version runs inside Nyx as the QCLang studio.
+- **State:** `v0.3.0`; `pip install qclang` on Windows and Linux (x86-64), or [try it in the browser](https://asmodeus14.github.io/qclang/) with five short lessons
+- **Unfinished:** there are no Toffoli or controlled-rotation gates yet, and `--provider ibm` has never been tried on IBM's live service
+- **Forged with:** Rust, OpenQASM 3, WebAssembly
 
-[Repository](https://github.com/Asmodeus14/qclang) · [Releases](https://github.com/Asmodeus14/qclang/releases)
+[Repository](https://github.com/Asmodeus14/qclang) · [Playground](https://asmodeus14.github.io/qclang/) · [PyPI](https://pypi.org/project/qclang/) · [Releases](https://github.com/Asmodeus14/qclang/releases)
 
 ### ThreatWeaver
 <sub>WARD · PYTHON · RESEARCH PROTOTYPE</sub>
@@ -117,7 +118,7 @@ Also merged: ChronoStack listed in [TheJambo/awesome-testing#412](https://github
 | School | Wielded in |
 |:--|:--|
 | **Systems** | Rust (`no_std` and `std`), C, x86-64, UEFI, ACPI, NVMe, Intel GPU, QEMU |
-| **Compilers** | type checking, affine types, OpenQASM 2.0 |
+| **Compilers** | type checking, affine types, OpenQASM 3 |
 | **Infrastructure** | Docker Compose, `LD_PRELOAD` shims, GitHub Actions, Homebrew and Scoop packaging, MCP |
 | **Machine learning & security** | Python, LightGBM, EMBER2024, TreeSHAP, YARA |
 | **Data** | PostgreSQL, Redis |
