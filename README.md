@@ -75,11 +75,11 @@ I'm a systems engineer. I build operating systems, compilers, and developer tool
 - **What it is:** a statically typed quantum–classical language that compiles to OpenQASM 3. Its affine types enforce the no-cloning theorem: copying a qubit, or using one after measurement, is a compile error.
 - **Promises:** write `given 00 expect |00> + |11>` next to a function, and the compiler simulates it exactly on every build and stops if it does something else. This works up to 20 qubits.
 - **Feats:** caught 19 of 20 real quantum bugs in [a test against Guppy and Q#](https://github.com/Asmodeus14/qclang/blob/master/benchmarks/stage3/RESULTS.md); both of them caught all 20. An older version runs inside Nyx as the QCLang studio.
-- **State:** `v0.3.0`; `pip install qclang` on Windows and Linux (x86-64), or [try it in the browser](https://asmodeus14.github.io/qclang/) with five short lessons
+- **State:** `v0.3.0`; `pip install qclang` on Windows and Linux (x86-64), or [try it in the browser](https://asmodeus14.github.io/qclang/playground/) with five short lessons
 - **Unfinished:** there are no Toffoli or controlled-rotation gates yet, and `--provider ibm` has never been tried on IBM's live service
 - **Forged with:** Rust, OpenQASM 3, WebAssembly
 
-[Repository](https://github.com/Asmodeus14/qclang) · [Playground](https://asmodeus14.github.io/qclang/) · [PyPI](https://pypi.org/project/qclang/) · [Releases](https://github.com/Asmodeus14/qclang/releases)
+[Repository](https://github.com/Asmodeus14/qclang) · [Playground](https://asmodeus14.github.io/qclang/playground/) · [PyPI](https://pypi.org/project/qclang/) · [Releases](https://github.com/Asmodeus14/qclang/releases)
 
 ### ThreatWeaver
 <sub>WARD · PYTHON · RESEARCH PROTOTYPE</sub>
