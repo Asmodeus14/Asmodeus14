@@ -18,11 +18,11 @@
 
   <rect x="40" y="96" width="620" height="14" rx="7" fill="#21262d"/>
   <g clip-path="url(#bar)">
-      <rect x="40.0" y="96" width="371.4" height="14" fill="#dea584"/>
-      <rect x="411.4" y="96" width="110.3" height="14" fill="#3572A5"/>
-      <rect x="521.7" y="96" width="85.3" height="14" fill="#3178c6"/>
-      <rect x="607.0" y="96" width="36.1" height="14" fill="#A97BFF"/>
-      <rect x="643.1" y="96" width="16.9" height="14" fill="#f1e05a"/>
+      <rect x="40.0" y="96" width="371.1" height="14" fill="#dea584"/>
+      <rect x="411.1" y="96" width="110.4" height="14" fill="#3572A5"/>
+      <rect x="521.5" y="96" width="85.0" height="14" fill="#3178c6"/>
+      <rect x="606.5" y="96" width="36.0" height="14" fill="#A97BFF"/>
+      <rect x="642.5" y="96" width="17.5" height="14" fill="#f1e05a"/>
   </g>
 
       <g transform="translate(40 144)">
@@ -38,7 +38,7 @@
       <g transform="translate(460 144)">
         <circle cx="5" cy="-4" r="5" fill="#3178c6"/>
         <text class="mono" x="18" y="0" font-size="13" fill="#e6edf3">TypeScript</text>
-        <text class="mono" x="18" y="0" font-size="13" fill="#8b949e" dx="87">13.8%</text>
+        <text class="mono" x="18" y="0" font-size="13" fill="#8b949e" dx="87">13.7%</text>
       </g>
       <g transform="translate(40 174)">
         <circle cx="5" cy="-4" r="5" fill="#A97BFF"/>
@@ -48,16 +48,16 @@
       <g transform="translate(250 174)">
         <circle cx="5" cy="-4" r="5" fill="#f1e05a"/>
         <text class="mono" x="18" y="0" font-size="13" fill="#e6edf3">JavaScript</text>
-        <text class="mono" x="18" y="0" font-size="13" fill="#8b949e" dx="87">2.7%</text>
+        <text class="mono" x="18" y="0" font-size="13" fill="#8b949e" dx="87">2.8%</text>
       </g>
 
       <g transform="translate(700 104)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">CONTRIB · 12 MO</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">1,146</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">1,160</text>
       </g>
       <g transform="translate(850 104)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">COMMITS · 12 MO</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">898</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">905</text>
       </g>
       <g transform="translate(700 162)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">PUBLIC REPOS</text>
@@ -69,11 +69,11 @@
       </g>
       <g transform="translate(700 220)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">PRS MERGED / ALL</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">132/140</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">134/144</text>
       </g>
       <g transform="translate(850 220)">
         <text class="mono" x="0" y="0" font-size="10" letter-spacing="1.4" fill="#6e7681">ISSUES OPENED</text>
-        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">30</text>
+        <text class="mono" x="0" y="26" font-size="26" font-weight="700" fill="#e6edf3">32</text>
       </g>
 
   <text class="mono" x="40" y="262" font-size="10.5" fill="#6e7681">Pull requests count every repository, my own included.</text>
